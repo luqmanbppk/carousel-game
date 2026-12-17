@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="CAROUSEL_PENGETAHUAN_KM11" version="1.1"
+  xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+  xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd http://www.imsglobal.org/xsd/imsmd_rootv1p2p1 imsmd_rootv1p2p1.xsd http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+  </metadata>
+  <organizations default="ORG_CAROUSEL">
+    <organization identifier="ORG_CAROUSEL">
+      <title>Carousel Pengetahuan</title>
+      <item identifier="ITEM_CAROUSEL" identifierref="RES_CAROUSEL" isvisible="true">
+        <title>Carousel Pengetahuan - Trivia Keuangan Negara</title>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="RES_CAROUSEL" type="webcontent" adlcp:scormtype="sco" href="index.html">
+      <file href="index.html"/>
+      <file href="css/style.css"/>
+      <file href="js/config.js"/>
+      <file href="js/scorm.js"/>
+      <file href="js/engine.js"/>
+      <file href="js/sim.js"/>
+      <file href="js/avatars.js"/>
+      <file href="js/world.js"/>
+      <file href="js/audio.js"/>
+      <file href="js/net.js"/>
+      <file href="js/host.js"/>
+      <file href="js/client.js"/>
+      <file href="js/ui.js"/>
+      <file href="js/main.js"/>
+      <file href="assets/carousel.webp"/>
+      <file href="assets/audio/bgm-carousel.mp3"/>
+      <file href="assets/fonts/archivo-black.woff"/>
+      <file href="assets/fonts/poppins-400.woff"/>
+      <file href="assets/fonts/poppins-500.woff"/>
+      <file href="assets/fonts/poppins-700.woff"/>
+      <file href="assets/fonts/fira-800.woff"/>
+      <file href="assets/fonts/fira-900.woff"/>
+    </resource>
+  </resources>
+</manifest>

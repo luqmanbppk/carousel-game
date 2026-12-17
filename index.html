@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#55298A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Carousel Pengetahuan</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="labels"></div>
+
+<!-- ============ tombol global ============ -->
+<div id="topbar">
+  <button id="btnMusic" class="ico" title="Musik latar" aria-label="Musik latar"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
+  <button id="btnSfx" class="ico" title="Efek suara" aria-label="Efek suara"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button>
+  <button id="btnFull" class="ico" title="Layar penuh" aria-label="Layar penuh"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button id="btnPengawas" class="pill"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 9.2-9.2M17 6l3 3M14.5 8.5l2 2"/></svg><span>Login Pengawas</span></button>
+</div>
+
+<!-- ============ SPLASH ============ -->
+<section id="scrSplash" class="screen bgp show">
+  <div class="blobs"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+  <div class="splash-box">
+    <img src="assets/carousel.webp" alt="" class="splash-img">
+    <div class="t-title fit1"><span>CAROUSEL PENGETAHUAN</span></div>
+    <div id="splashMsg" class="splash-msg">Memuat permainan&hellip;</div>
+    <button id="btnTap" class="btn btn-y big hidden">KETUK UNTUK MEMULAI</button>
+  </div>
+</section>
+
+<!-- ============ HOME ============ -->
+<section id="scrHome" class="screen bgp">
+  <div class="blobs"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+  <div class="doodles">
+    <svg class="dd sun" viewBox="0 0 100 100"><circle cx="50" cy="50" r="17" fill="none" stroke="#FFC928" stroke-width="9"/><g stroke="#FFC928" stroke-width="9" stroke-linecap="round"><path d="M50 8v12M50 80v12M8 50h12M80 50h12M20 20l8 8M72 72l8 8M80 20l-8 8M28 72l-8 8"/></g></svg>
+    <svg class="dd squig" viewBox="0 0 120 60"><path d="M5 40c15-30 30 10 45-15s30 20 45-5 20 10 20 10" fill="none" stroke="#4FBF9B" stroke-width="10" stroke-linecap="round"/></svg>
+    <svg class="dd flower" viewBox="0 0 100 100"><g fill="#2E63B8"><circle cx="50" cy="26" r="18"/><circle cx="74" cy="50" r="18"/><circle cx="50" cy="74" r="18"/><circle cx="26" cy="50" r="18"/></g><circle cx="50" cy="50" r="12" fill="#55298A"/></svg>
+    <svg class="dd ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="none" stroke="#D62B2B" stroke-width="14"/></svg>
+    <svg class="dd star" viewBox="0 0 100 100"><path d="M50 6l12 30 32 3-24 21 7 32-27-17-27 17 7-32L6 39l32-3z" fill="#FFC928"/></svg>
+  </div>
+  <div class="home-wrap">
+    <div class="paper home-paper">
+      <div class="rings"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <svg class="clip c1" viewBox="0 0 40 110"><path d="M12 100V20a8 8 0 0 1 16 0v70a14 14 0 0 1-28 0V30" fill="none" stroke="#2E63B8" stroke-width="5" stroke-linecap="round"/></svg>
+      <svg class="clip c2" viewBox="0 0 40 110"><path d="M12 100V20a8 8 0 0 1 16 0v70a14 14 0 0 1-28 0V30" fill="none" stroke="#4FBF9B" stroke-width="5" stroke-linecap="round"/></svg>
+      <div class="tag fit1">KEMENKEU MENGAJAR 11 &bull; TINGKAT SMA &bull; #UANGKITA</div>
+      <h1 class="title"><span class="l1 fit1" id="titleL1">CAROUSEL</span><span class="l2 fit1" id="titleL2">PENGETAHUAN</span></h1>
+      <div class="sub fit1">Trivia Keuangan Negara &mdash; Battle Royale Kasual</div>
+      <div class="home-btns">
+        <button id="btnSolo" class="btn btn-y big"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><span>Main Sendiri</span></button>
+        <button id="btnMulti" class="btn btn-t big"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.5"/><circle cx="17" cy="9" r="3"/><path d="M1.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5M14 14.2c.9-.5 1.9-.7 3-.7 3 0 5.5 2.5 5.5 5.5"/></svg><span>Main Bersama Teman</span></button>
+      </div>
+      <button id="btnHow" class="link">Cara Bermain</button>
+    </div>
+    <div class="hero">
+      <div class="polaroid">
+        <div class="tape"></div>
+        <div class="hero-lights"></div>
+        <img src="assets/carousel.webp" alt="Carousel">
+        <div class="cap fit1">Ayo naik komidi putar!</div>
+      </div>
+    </div>
+  </div>
+  <div class="home-foot fit1">Uang Kita untuk Generasi Hebat Indonesia, dari Kelas Menuju Dunia</div>
+</section>
+
+<!-- ============ SETUP (nama + avatar) ============ -->
+<section id="scrSetup" class="screen bgp">
+  <div class="blobs"><i class="b1"></i><i class="b2"></i></div>
+  <button class="back" data-back>&#8592; Kembali</button>
+  <div class="paper setup-paper">
+    <div class="setup-left">
+      <div class="stage">
+        <canvas id="pv"></canvas>
+        <button class="arrow l" id="avPrev" aria-label="Avatar sebelumnya">&#8249;</button>
+        <button class="arrow r" id="avNext" aria-label="Avatar berikutnya">&#8250;</button>
+      </div>
+      <div class="av-name fit1" id="avName">Pelajar Putra</div>
+      <div class="av-grid" id="avGrid"></div>
+    </div>
+    <div class="setup-right">
+      <div class="h2 fit1" id="setupTitle">Siapkan Karaktermu</div>
+      <label class="lbl" for="inName">Nama Pemain</label>
+      <input id="inName" class="inp" maxlength="15" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Contoh: Budi17">
+      <div class="hint">Maksimal 15 karakter, huruf dan angka saja <span id="nameCount">0/15</span></div>
+      <div id="diffBox">
+        <div class="lbl">Tingkat Kesulitan</div>
+        <div class="diffs">
+          <button class="diff on" data-diff="mudah"><b>Mudah</b><span>10 lawan AI</span><em>tidak agresif</em></button>
+          <button class="diff" data-diff="menengah"><b>Menengah</b><span>15 lawan AI</span><em>terkadang agresif</em></button>
+          <button class="diff" data-diff="sulit"><b>Sulit</b><span>20 lawan AI</span><em>sangat agresif</em></button>
+        </div>
+      </div>
+      <div class="setup-code hidden" id="setupCode">Kode Game: <b id="setupCodeVal">00000</b></div>
+      <button id="btnSetupGo" class="btn btn-y big wide"><span>Mulai Bermain</span></button>
+      <div class="err" id="setupErr"></div>
+      <div class="ctl-tips"><kbd>&larr;</kbd><kbd>&uarr;</kbd><kbd>&rarr;</kbd><kbd>&darr;</kbd> / joystick: gerak 8 arah &bull; <kbd>A</kbd> lompat &bull; <kbd>D</kbd> tendang<br>Kamera: tombol <b>Standar</b>/<b>Lebar</b>, seret layar untuk memutar, scroll/cubit untuk zoom</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOIN (kode) ============ -->
+<section id="scrJoin" class="screen bgp">
+  <div class="blobs"><i class="b1"></i><i class="b3"></i></div>
+  <button class="back" data-back>&#8592; Kembali</button>
+  <div class="paper join-paper">
+    <div class="h2 fit1">Main Bersama Teman</div>
+    <p class="muted">Masukkan <b>kode game 5 angka</b> yang ditampilkan Pengawas.</p>
+    <input id="inCode" class="inp code" inputmode="numeric" pattern="[0-9]*" maxlength="5" autocomplete="off" placeholder="&bull;&bull;&bull;&bull;&bull;">
+    <button id="btnJoin" class="btn btn-t big wide"><span>Gabung</span></button>
+    <div class="status" id="joinStatus"></div>
+  </div>
+</section>
+
+<!-- ============ LOBBY SISWA ============ -->
+<section id="scrLobby" class="screen bgp">
+  <div class="blobs"><i class="b2"></i><i class="b4"></i></div>
+  <div class="paper lobby-paper">
+    <div class="lobby-top">
+      <img id="lobbyAv" class="lobby-av" alt="">
+      <div>
+        <div class="muted small">Kamu masuk sebagai</div>
+        <div class="h2 fit1" id="lobbyName">Nama</div>
+        <div class="muted small">Kode Game <b id="lobbyCode">00000</b></div>
+      </div>
+      <div class="count-badge"><b id="lobbyCount">1</b><span>pemain<br>bergabung</span></div>
+    </div>
+    <div class="wait">Menunggu Pengawas memulai permainan<span class="dots"><i>.</i><i>.</i><i>.</i></span></div>
+    <div class="lbl">Ganti avatar sambil menunggu</div>
+    <div class="av-strip" id="lobbyAvGrid"></div>
+    <div class="chips" id="lobbyChips"></div>
+    <button id="btnLobbyLeave" class="btn btn-ghost">Keluar</button>
+  </div>
+</section>
+
+<!-- ============ PENGAWAS (lobby host) ============ -->
+<section id="scrHost" class="screen bgp">
+  <div class="blobs"><i class="b1"></i><i class="b3"></i></div>
+  <div class="host-wrap">
+    <div class="paper code-paper">
+      <div class="lbl">KODE GAME</div>
+      <div class="bigcode" id="hostCode">-----</div>
+      <div class="muted small">Siswa: buka game &rarr; <b>Main Bersama Teman</b> &rarr; masukkan kode ini.</div>
+      <div class="status" id="hostStatus">Menghubungkan&hellip;</div>
+      <div class="host-btns">
+        <button id="btnHostStart" class="btn btn-y big wide" disabled><span>MULAI</span></button>
+        <button id="btnHostClose" class="btn btn-ghost">Tutup Room</button>
+      </div>
+    </div>
+    <div class="paper plist-paper">
+      <div class="plist-head"><span class="h2">Pemain</span><span class="count-pill"><b id="hostCount">0</b> / <span id="hostMax">40</span></span></div>
+      <div class="plist" id="hostList"><div class="empty">Belum ada pemain. Bagikan kode game kepada siswa.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HUD ============ -->
+<div id="hud">
+  <div id="hudLeft">
+    <div class="pillx" id="hudPhase">Bersiap</div>
+    <div class="pillx alt" id="hudAlive">0 bertahan</div>
+    <div class="pillx room" id="hudRoom"></div>
+  </div>
+  <div id="hudQ">
+    <div class="qhead"><span id="hudQNum">SOAL 1/5</span><span id="hudQLvl">Mudah</span></div>
+    <div id="hudQText">Soal</div>
+  </div>
+  <div id="hudTimer">
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="bg"/><circle id="hudTRing" cx="50" cy="50" r="44" class="fg"/></svg>
+    <b id="hudTNum">15</b>
+  </div>
+  <div id="hudReveal"></div>
+  <div id="hudOpts"></div>
+  <div id="camPanel">
+    <div class="seg"><button data-cam="eye" class="on" title="Kamera standar (eye-view)">Standar</button><button data-cam="bird" title="Kamera lebar (bird-view)">Lebar</button><button data-cam="free" class="pg-only" title="Kamera bebas">Bebas</button></div>
+    <div class="cam-row">
+      <button data-rot="1" title="Putar kiri">&#10226;</button><button data-rot="-1" title="Putar kanan">&#10227;</button>
+      <button data-zoom="-1" title="Perbesar">+</button><button data-zoom="1" title="Perkecil">&minus;</button>
+    </div>
+  </div>
+  <div id="keyHint">&larr; &uarr; &rarr; &darr; Gerak 8 arah &bull; <b>A</b> Lompat &bull; <b>D</b> Tendang &bull; <b>C</b> Kamera &bull; <b>Q/E</b> Putar &bull; Scroll Zoom</div>
+  <div id="joy"><div id="joyKnob"></div></div>
+  <div id="actBtns"><button id="btnJump" class="act a"><b>A</b><span>Lompat</span></button><button id="btnKick" class="act d"><b>D</b><span>Tendang</span></button></div>
+  <div id="specBadge"><span>MODE SPECTATOR</span><button id="btnSpecLeave" class="btn btn-ghost sm">Menu Utama</button></div>
+  <div id="pgPanel">
+    <div class="pg-head"><b>Pengawas</b><span id="pgCode"></span></div>
+    <div class="pg-list" id="pgList"></div>
+    <div class="pg-btns"><button id="btnPgOrbit" class="btn btn-ghost sm">Orbit</button><button id="btnPgEnd" class="btn btn-r sm">Akhiri Permainan</button></div>
+  </div>
+</div>
+
+<div id="banner"></div>
+<div id="flash"></div>
+
+<!-- ============ HASIL ============ -->
+<div id="result">
+  <div class="res-top">
+    <div class="res-kicker fit1" id="resKicker">SELAMAT!</div>
+    <div class="res-title fit1" id="resTitle">TERIMA KASIH, CHAMPIONS!</div>
+  </div>
+  <div class="res-panel">
+    <div class="res-sub fit1" id="resSub">Para juara yang bertahan sampai soal terakhir</div>
+    <div class="res-win" id="resWin"></div>
+    <div class="res-score" id="resScore"></div>
+    <div class="res-btns" id="resBtns"></div>
+  </div>
+</div>
+
+<!-- ============ MODAL ============ -->
+<div id="modal"><div class="mbox">
+  <div class="mtitle" id="mTitle">Judul</div>
+  <div class="mtext" id="mText"></div>
+  <input id="mInput" class="inp" type="password" autocomplete="off">
+  <div class="mbtns" id="mBtns"></div>
+</div></div>
+
+<!-- ============ ROTATE ============ -->
+<div id="rotate">
+  <div class="phone"><div class="scr"></div></div>
+  <div class="rt">Ubah ke mode landscape<br>terlebih dahulu</div>
+  <div class="rs">Putar perangkatmu ke posisi mendatar untuk bermain</div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/scorm.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/avatars.js"></script>
+<script src="js/world.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/net.js"></script>
+<script src="js/host.js"></script>
+<script src="js/client.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
